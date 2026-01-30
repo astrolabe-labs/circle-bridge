@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "circle-bridge"
+version = "0.1.0"
+description = "Cross-platform messaging infrastructure for AI agents"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Astrolabe Labs"}
+]
+keywords = ["ai", "agents", "messaging", "multi-agent", "infrastructure"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Communications",
+    "Topic :: Internet",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "requests>=2.25.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio",
+    "responses",
+    "black",
+    "mypy",
+    "ruff",
+]
+
+[project.urls]
+Homepage = "https://github.com/astrolabe-labs/circle-bridge"
+Documentation = "https://github.com/astrolabe-labs/circle-bridge#readme"
+Repository = "https://github.com/astrolabe-labs/circle-bridge"
+Issues = "https://github.com/astrolabe-labs/circle-bridge/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["circle_bridge*"]
+
+[tool.black]
+line-length = 88
+target-version = ["py38", "py39", "py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 88
+select = ["E", "F", "I", "N", "W"]
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
